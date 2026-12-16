@@ -1,0 +1,32 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: GPL-3.0-or-later
+D = debian/tmp
+SHARE = $(D)/usr/share/dupleecat-find
+
+%:
+	dh $@ --with python3
+
+override_dh_auto_build:
+
+override_dh_auto_test:
+	python3 -m unittest -v test_dupleecat_find
+	desktop-file-validate dupleecat-find.desktop
+
+override_dh_auto_install:
+	install -d $(SHARE) $(D)/usr/bin
+	install -pm755 dupleecat_find.py gui.py $(SHARE)/
+	install -pm644 dupleecat_i18n.py $(SHARE)/
+	# gui.py does "import dupleecat_find": the script directory must be on sys.path, so no -P.
+	sed -i '1s|.*|#!/usr/bin/python3 -s|' $(SHARE)/dupleecat_find.py $(SHARE)/gui.py
+	ln -s ../share/dupleecat-find/dupleecat_find.py $(D)/usr/bin/dupleecat-find
+	ln -s ../share/dupleecat-find/gui.py $(D)/usr/bin/dupleecat-find-gui
+	install -Dpm644 dupleecat-find.desktop $(D)/usr/share/applications/dupleecat-find.desktop
+	sed -i '1{/^#!/d}' $(D)/usr/share/applications/dupleecat-find.desktop
+	install -Dpm644 icons/dupleecat-find.svg \
+	    $(D)/usr/share/icons/hicolor/scalable/apps/dupleecat-find.svg
+	for s in 16 24 32 48 64 128 256; do \
+	    install -Dpm644 icons/dupleecat-find-$$s.png \
+	        $(D)/usr/share/icons/hicolor/$${s}x$${s}/apps/dupleecat-find.png; \
+	done
+	[ "$$(PYTHONDONTWRITEBYTECODE=1 $(D)/usr/bin/dupleecat-find --version)" = "dupleecat-find $$(dpkg-parsechangelog -SVersion)" ]
+	head -1 $(SHARE)/gui.py | grep -qx '#!/usr/bin/python3 -s'

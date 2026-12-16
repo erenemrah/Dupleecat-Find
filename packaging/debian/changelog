@@ -1,0 +1,15 @@
+dupleecat-find (1.1) unstable; urgency=medium
+
+  * Show the program version at the bottom right of the GUI window.
+  * Added -v as a short form of --version in the command line.
+
+ -- ekinox <ekinox@localhost>  Sun, 06 Dec 2026 18:00:00 +0000
+
+dupleecat-find (1.0) unstable; urgency=medium
+
+  * Project renamed to "Dupleecat Find" (formerly duplicater).
+  * Packages: dupleecat-find (CLI) and dupleecat-find-gui (PySide6).
+  * Multi-language support: English, Turkish, German, French and Spanish,
+    chosen from the system language.
+
+ -- ekinox <ekinox@localhost>  Sun, 06 Dec 2026 12:00:00 +0000

@@ -1,0 +1,24 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Dupleecat Find
+GenericName=Duplicate File Finder
+GenericName[tr]=Kopya Dosya Bulucu
+GenericName[de]=Duplikat-Finder
+GenericName[fr]=Chasseur de doublons
+GenericName[es]=Buscador de archivos duplicados
+Comment=Find and list files with identical content
+Comment[tr]=İçeriği aynı olan dosyaları bulur ve listeler
+Comment[de]=Findet und listet Dateien mit identischem Inhalt auf
+Comment[fr]=Trouve et liste les fichiers au contenu identique
+Comment[es]=Busca y lista los archivos con contenido idéntico
+Exec=dupleecat-find-gui
+Icon=dupleecat-find
+Terminal=false
+Categories=Utility;FileTools;Qt;
+Keywords=dupleecat;duplicate;duplicates;file;
+Keywords[tr]=dupleecat;kopya;yinelenen;dosya;
+Keywords[de]=dupleecat;Duplikat;Dublette;Datei;
+Keywords[fr]=dupleecat;doublon;fichier;
+Keywords[es]=dupleecat;duplicado;archivo;
+StartupWMClass=dupleecat-find

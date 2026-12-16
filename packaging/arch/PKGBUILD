@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: ekinox <ekinox@localhost>
+# To build: packaging/build-arch.sh (creates the source archive and runs makepkg)
+
+pkgbase=dupleecat-find
+pkgname=(dupleecat-find dupleecat-find-gui)
+pkgver=1.1
+pkgrel=1
+pkgdesc='Finds files with identical content'
+arch=(any)
+url='https://localhost/dupleecat-find'
+license=(GPL-3.0-or-later)
+makedepends=(desktop-file-utils)
+source=("$pkgbase-$pkgver.tar.gz")
+sha256sums=(SKIP)
+
+check() {
+    cd "$pkgbase-$pkgver"
+    python3 -m unittest -v test_dupleecat_find
+    desktop-file-validate dupleecat-find.desktop
+    # __version__ in the source must equal pkgver.
+    [ "$(./dupleecat_find.py --version)" = "dupleecat-find $pkgver" ]
+}
+
+package_dupleecat-find() {
+    pkgdesc='Command-line tool that finds files with identical content'
+    depends=(python)
+
+    cd "$pkgbase-$pkgver"
+    install -d "$pkgdir/usr/share/$pkgbase" "$pkgdir/usr/bin"
+    install -pm755 dupleecat_find.py "$pkgdir/usr/share/$pkgbase/"
+    install -pm644 dupleecat_i18n.py "$pkgdir/usr/share/$pkgbase/"
+    # gui.py does "import dupleecat_find": use -s only, never -P.
+    sed -i '1s|.*|#!/usr/bin/python3 -s|' "$pkgdir/usr/share/$pkgbase/dupleecat_find.py"
+    ln -s ../share/$pkgbase/dupleecat_find.py "$pkgdir/usr/bin/dupleecat-find"
+    install -Dpm644 LICENSE "$pkgdir/usr/share/licenses/$pkgbase/LICENSE"
+}
+
+package_dupleecat-find-gui() {
+    pkgdesc='Qt (PySide6) graphical interface for Dupleecat Find'
+    depends=("dupleecat-find=$pkgver" pyside6 hicolor-icon-theme)
+
+    cd "$pkgbase-$pkgver"
+    install -d "$pkgdir/usr/share/$pkgbase" "$pkgdir/usr/bin"
+    install -pm755 gui.py "$pkgdir/usr/share/$pkgbase/"
+    sed -i '1s|.*|#!/usr/bin/python3 -s|' "$pkgdir/usr/share/$pkgbase/gui.py"
+    ln -s ../share/$pkgbase/gui.py "$pkgdir/usr/bin/dupleecat-find-gui"
+
+    install -Dpm644 dupleecat-find.desktop \
+        "$pkgdir/usr/share/applications/dupleecat-find.desktop"
+    sed -i '1{/^#!/d}' "$pkgdir/usr/share/applications/dupleecat-find.desktop"
+    install -Dpm644 icons/dupleecat-find.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/dupleecat-find.svg"
+    for s in 16 24 32 48 64 128 256; do
+        install -Dpm644 icons/dupleecat-find-$s.png \
+            "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/dupleecat-find.png"
+    done
+}

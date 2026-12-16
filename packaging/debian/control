@@ -1,0 +1,24 @@
+Source: dupleecat-find
+Section: utils
+Priority: optional
+Maintainer: ekinox <ekinox@localhost>
+Build-Depends: debhelper-compat (= 13), dh-python, python3, desktop-file-utils
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: dupleecat-find
+Architecture: all
+Depends: python3, ${python3:Depends}, ${misc:Depends}
+Description: Command-line tool that finds files with identical content
+ Dupleecat Find finds files with byte-identical content and lists them
+ grouped, largest reclaimable space first. Candidates are narrowed by size,
+ partial hash and full BLAKE2b hash, with optional byte-by-byte verification.
+ Symbolic links are not followed and hard links are not reported as
+ duplicates. Output can be text, JSON or NUL-separated.
+
+Package: dupleecat-find-gui
+Architecture: all
+Depends: dupleecat-find (= ${binary:Version}), python3-pyside6.qtwidgets, hicolor-icon-theme, ${python3:Depends}, ${misc:Depends}
+Description: Qt (PySide6) graphical interface for Dupleecat Find
+ PySide6 front end for the Dupleecat Find engine: shows results grouped,
+ opens files and moves selected copies to the trash.
